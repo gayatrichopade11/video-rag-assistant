@@ -6,7 +6,7 @@ VIDEO_EXTENSIONS = (".mp4", ".mkv", ".mov", ".avi", ".webm")
 
 os.makedirs("audios", exist_ok=True)
 
-files = [f for f in os.listdir("video") if f.lower().endswith(VIDEO_EXTENSIONS)]
+files = sorted(f for f in os.listdir("video") if f.lower().endswith(VIDEO_EXTENSIONS))
 for index, file in enumerate(files, start=1):
     tutorial_number = file.split(" [")[0].split(" #")[1] if " #" in file else str(index)
     file_name = file.split(" | ")[0] if " | " in file else os.path.splitext(file)[0]

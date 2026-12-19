@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "18",
+      "title": "18_cosine_similarity_in_search",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " Cosine similarity measures the angle between two embedding vectors, returning a score near one for closely matching text."
+    }
+  ],
+  "text": " Cosine similarity measures the angle between two embedding vectors, returning a score near one for closely matching text."
+}

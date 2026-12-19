@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "23",
+      "title": "23_cloud_deployment_serverless",
+      "start": 0.0,
+      "end": 8.0,
+      "text": " Serverless deployments run lightweight API handlers on demand and serve static HTML and assets globally from edge CDNs."
+    }
+  ],
+  "text": " Serverless deployments run lightweight API handlers on demand and serve static HTML and assets globally from edge CDNs."
+}

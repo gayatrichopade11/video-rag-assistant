@@ -1,0 +1,19 @@
+{
+  "chunks": [
+    {
+      "number": "10",
+      "title": "10_rest_api_basics",
+      "start": 0.0,
+      "end": 4.88,
+      "text": " A REST API communicates over HTTP using Get to Fetch resources,"
+    },
+    {
+      "number": "10",
+      "title": "10_rest_api_basics",
+      "start": 4.88,
+      "end": 10.0,
+      "text": " post to create data, and JSO and payloads for responses."
+    }
+  ],
+  "text": " A REST API communicates over HTTP using Get to Fetch resources, post to create data, and JSO and payloads for responses."
+}

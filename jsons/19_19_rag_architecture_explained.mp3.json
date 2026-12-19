@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "19",
+      "title": "19_rag_architecture_explained",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " Retrieval Augmented Generation retrieves relevant context chunks first and passes them to a language model to prevent hallucinations."
+    }
+  ],
+  "text": " Retrieval Augmented Generation retrieves relevant context chunks first and passes them to a language model to prevent hallucinations."
+}

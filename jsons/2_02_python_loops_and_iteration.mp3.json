@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "2",
+      "title": "02_python_loops_and_iteration",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " Python uses for loops to iterate over lists or ranges, and while loops to repeat actions until a condition becomes false."
+    }
+  ],
+  "text": " Python uses for loops to iterate over lists or ranges, and while loops to repeat actions until a condition becomes false."
+}

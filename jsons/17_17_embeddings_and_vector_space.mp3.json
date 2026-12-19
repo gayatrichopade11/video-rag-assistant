@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "17",
+      "title": "17_embeddings_and_vector_space",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " Text embeddings convert sentences into dense numeric vectors so semantically similar ideas sit close together in vector space."
+    }
+  ],
+  "text": " Text embeddings convert sentences into dense numeric vectors so semantically similar ideas sit close together in vector space."
+}

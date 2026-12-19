@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "16",
+      "title": "16_transformers_and_attention",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " The transformer architecture uses self-attention mechanisms to weigh relationships between all words in a sequence at once."
+    }
+  ],
+  "text": " The transformer architecture uses self-attention mechanisms to weigh relationships between all words in a sequence at once."
+}

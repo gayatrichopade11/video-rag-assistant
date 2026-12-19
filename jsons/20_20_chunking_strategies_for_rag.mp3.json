@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "20",
+      "title": "20_chunking_strategies_for_rag",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " Splitting long transcripts into small timestamp chunks with metadata improves search precision and lets users jump to exact moments."
+    }
+  ],
+  "text": " Splitting long transcripts into small timestamp chunks with metadata improves search precision and lets users jump to exact moments."
+}

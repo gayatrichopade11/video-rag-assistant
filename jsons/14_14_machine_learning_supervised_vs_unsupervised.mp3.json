@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "14",
+      "title": "14_machine_learning_supervised_vs_unsupervised",
+      "start": 0.0,
+      "end": 8.0,
+      "text": " supervised learning trains models on labeled examples, while unsupervised learning discovers hidden clusters in unlabeled data."
+    }
+  ],
+  "text": " supervised learning trains models on labeled examples, while unsupervised learning discovers hidden clusters in unlabeled data."
+}

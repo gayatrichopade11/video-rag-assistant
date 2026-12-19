@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "1",
+      "title": "01_python_variables_and_types",
+      "start": 0.0,
+      "end": 10.0,
+      "text": " In Python, variable store data like integers, floats, strings, and booleans without needing explicit type declarations."
+    }
+  ],
+  "text": " In Python, variable store data like integers, floats, strings, and booleans without needing explicit type declarations."
+}

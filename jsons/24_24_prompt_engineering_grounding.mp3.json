@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "24",
+      "title": "24_prompt_engineering_grounding",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " Grounding instructs the model to answer strictly from retrieved excerpts and admit when a topic is missing from the videos."
+    }
+  ],
+  "text": " Grounding instructs the model to answer strictly from retrieved excerpts and admit when a topic is missing from the videos."
+}

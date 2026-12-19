@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "22",
+      "title": "22_ffmpeg_audio_extraction",
+      "start": 0.0,
+      "end": 8.0,
+      "text": " FBIG extracts clean MP3 audio streams from MP4 video files so speech recognition models run faster with smaller inputs."
+    }
+  ],
+  "text": " FBIG extracts clean MP3 audio streams from MP4 video files so speech recognition models run faster with smaller inputs."
+}

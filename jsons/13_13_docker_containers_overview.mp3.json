@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "13",
+      "title": "13_docker_containers_overview",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " Docker packages an application and all its dependencies into a portable container so it runs consistently everywhere."
+    }
+  ],
+  "text": " Docker packages an application and all its dependencies into a portable container so it runs consistently everywhere."
+}

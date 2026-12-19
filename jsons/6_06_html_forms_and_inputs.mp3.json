@@ -1,0 +1,19 @@
+{
+  "chunks": [
+    {
+      "number": "6",
+      "title": "06_html_forms_and_inputs",
+      "start": 0.0,
+      "end": 7.36,
+      "text": " HTML forms collect user input using input fields, labels, and submit buttons, sending structured"
+    },
+    {
+      "number": "6",
+      "title": "06_html_forms_and_inputs",
+      "start": 7.36,
+      "end": 8.8,
+      "text": " data to a back-end server."
+    }
+  ],
+  "text": " HTML forms collect user input using input fields, labels, and submit buttons, sending structured data to a back-end server."
+}

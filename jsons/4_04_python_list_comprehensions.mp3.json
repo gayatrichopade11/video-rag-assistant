@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "4",
+      "title": "04_python_list_comprehensions",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " A Python List Comprehension creates a new list in a single readable line by applying an expression to each item."
+    }
+  ],
+  "text": " A Python List Comprehension creates a new list in a single readable line by applying an expression to each item."
+}

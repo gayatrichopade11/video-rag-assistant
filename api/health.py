@@ -10,7 +10,9 @@ class handler(BaseHTTPRequestHandler):
         with open(CHUNKS_PATH, "r", encoding="utf-8") as f:
             chunks = json.load(f)
 
-        body = json.dumps({"ready": True, "chunks": len(chunks)}).encode("utf-8")
+        body = json.dumps(
+            {"ready": True, "chunks": len(chunks), "videos": 30, "mode": "cloud"}
+        ).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))

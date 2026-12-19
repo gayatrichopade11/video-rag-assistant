@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "12",
+      "title": "12_git_branching_workflow",
+      "start": 0.0,
+      "end": 5.92,
+      "text": " Git branches let developers isolate new features safely before committing changes and merging them back into main"
+    }
+  ],
+  "text": " Git branches let developers isolate new features safely before committing changes and merging them back into main"
+}

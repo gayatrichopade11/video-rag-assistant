@@ -2,6 +2,7 @@ import json
 import math
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -14,15 +15,21 @@ STOPWORDS = {
     "for", "from", "how", "in", "into", "is", "it", "of", "on", "or",
     "say", "says", "said", "talk", "talks", "that", "the", "this", "to",
     "video", "videos", "was", "what", "where", "which", "who", "why", "with",
-    "mentioned", "mention", "about", "explain", "explains",
+    "mentioned", "mention", "about", "explain", "explains", "clip", "clips",
+}
+
+NUMBER_WORDS = {
+    "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4",
+    "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
 }
 
 
 def tokenize(text: str) -> list[str]:
-    """Extract normalized non-stopword tokens for lightweight TF-IDF retrieval."""
+    """Extract normalized tokens for lightweight TF-IDF retrieval."""
     raw = re.findall(r"[a-z0-9]+", text.lower())
     tokens = []
     for tok in raw:
+        tok = NUMBER_WORDS.get(tok, tok)
         if tok in STOPWORDS:
             continue
         if len(tok) > 4 and tok.endswith("ing"):
@@ -41,12 +48,11 @@ def load_chunks() -> list[dict]:
 
 
 def retrieve_top_chunks(query: str, chunks: list[dict], top_k: int = 3) -> list[dict]:
-    """Rank deduplicated chunks by TF-IDF cosine similarity."""
+    """Rank deduplicated chunks by TF-IDF cosine similarity over text and title."""
     query_tokens = tokenize(query)
     if not query_tokens:
         return []
 
-    # Prefer original video titles over "- Copy" duplicates when deduplicating
     ordered_chunks = sorted(
         chunks,
         key=lambda c: (" - Copy" in c.get("title", ""), int(c["chunk_id"]) if str(c.get("chunk_id", "")).isdigit() else 0),
@@ -61,7 +67,10 @@ def retrieve_top_chunks(query: str, chunks: list[dict], top_k: int = 3) -> list[
         seen.add(key)
         unique_chunks.append(c)
 
-    doc_tokens_list = [tokenize(c["text"]) for c in unique_chunks]
+    doc_tokens_list = [
+        tokenize(f"{c['text']} {c['text']} {c.get('title', '').replace('_', ' ')}")
+        for c in unique_chunks
+    ]
     n_docs = len(unique_chunks)
     df = Counter()
     for doc_tokens in doc_tokens_list:
@@ -88,7 +97,7 @@ def retrieve_top_chunks(query: str, chunks: list[dict], top_k: int = 3) -> list[
 
         dot = sum(q_vec[t] * d_vec[t] for t in q_vec if t in d_vec)
         sim = dot / (q_norm * d_norm)
-        if sim >= 0.12:
+        if sim >= 0.14:
             scored.append(
                 {
                     "number": str(chunk.get("number", "")),
@@ -134,10 +143,15 @@ def generate_gemini_answer(query: str, matches: list[dict]) -> str | None:
 
 
 def answer_query(query: str) -> dict:
+    t0 = time.perf_counter()
     chunks = load_chunks()
     matches = retrieve_top_chunks(query, chunks, top_k=3)
     if not matches:
-        return {"answer": "The videos in this dataset do not cover that topic.", "matches": []}
+        return {
+            "answer": "The videos in this dataset do not cover that topic.",
+            "matches": [],
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
+        }
 
     answer = generate_gemini_answer(query, matches)
     if not answer:
@@ -147,7 +161,11 @@ def answer_query(query: str) -> dict:
             f"says: \"{top['text']}\""
         )
 
-    return {"answer": answer, "matches": matches}
+    return {
+        "answer": answer,
+        "matches": matches,
+        "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
+    }
 
 
 class handler(BaseHTTPRequestHandler):

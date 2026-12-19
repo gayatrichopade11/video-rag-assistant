@@ -18,7 +18,6 @@ for audio in audios:
         print(number, title)
         result = model.transcribe(
             audio=f"audios/{audio}",
-            language="hi",
             task="translate",
             word_timestamps=False,
             fp16=False,

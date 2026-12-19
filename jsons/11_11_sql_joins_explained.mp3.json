@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "11",
+      "title": "11_sql_joins_explained",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " SQL joins combine rows from multiple database tables using matching keys, such as inner join and left join."
+    }
+  ],
+  "text": " SQL joins combine rows from multiple database tables using matching keys, such as inner join and left join."
+}

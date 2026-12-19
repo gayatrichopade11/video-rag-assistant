@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    {
+      "number": "15",
+      "title": "15_neural_networks_backpropagation",
+      "start": 0.0,
+      "end": 7.0,
+      "text": " Neural networks adjust layer weights using back propagation and gradient descent to minimize prediction error over training."
+    }
+  ],
+  "text": " Neural networks adjust layer weights using back propagation and gradient descent to minimize prediction error over training."
+}

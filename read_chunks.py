@@ -58,7 +58,11 @@ def load_and_embed_chunks(json_dir: str = JSON_DIR) -> pd.DataFrame:
         if not chunks:
             continue
 
-        embeddings = create_embedding([c["text"].strip() for c in chunks])
+        embed_inputs = [
+            f"{str(c.get('title', '')).lstrip('0123456789_').replace('_', ' ')}: {c['text'].strip()}"
+            for c in chunks
+        ]
+        embeddings = create_embedding(embed_inputs)
         for chunk, embedding in zip(chunks, embeddings):
             records.append(
                 {

@@ -2,174 +2,254 @@
   {
     "chunk_id": 0,
     "number": "1",
-    "title": "gemini_generated_video_053e814b",
+    "title": "01_python_variables_and_types",
     "start": 0.0,
-    "end": 7.0200000000000005,
-    "text": "bloody"
+    "end": 10.0,
+    "text": "In Python, variable store data like integers, floats, strings, and booleans without needing explicit type declarations."
   },
   {
     "chunk_id": 1,
     "number": "2",
-    "title": "gemini_generated_video_053e814b - Copy (3)",
+    "title": "02_python_loops_and_iteration",
     "start": 0.0,
-    "end": 4.94,
-    "text": "Read The visual selection through the good paper"
+    "end": 7.0,
+    "text": "Python uses for loops to iterate over lists or ranges, and while loops to repeat actions until a condition becomes false."
   },
   {
     "chunk_id": 2,
     "number": "3",
-    "title": "gemini_generated_video_053e814b - Copy",
+    "title": "03_python_functions_and_modules",
     "start": 0.0,
-    "end": 7.16,
-    "text": "Please follow our channel at www.peукand syllabus channel"
+    "end": 8.0,
+    "text": "Functions are defined with the DevKey word to reuse logic cleanly, and modules let you organize code across separate files."
   },
   {
     "chunk_id": 3,
     "number": "4",
-    "title": "gemini_generated_video_053e814b",
+    "title": "04_python_list_comprehensions",
     "start": 0.0,
-    "end": 22.900000000000002,
-    "text": "Parents Reckless"
+    "end": 7.0,
+    "text": "A Python List Comprehension creates a new list in a single readable line by applying an expression to each item."
   },
   {
     "chunk_id": 4,
     "number": "5",
-    "title": "gemini_generated_video_26ffa3a3 - Copy (2)",
+    "title": "05_html_semantic_tags",
     "start": 0.0,
-    "end": 2.5,
-    "text": "James"
+    "end": 10.0,
+    "text": "semantic HTML tags like header, NAB, main, article, and footer give structure to web pages and improve accessibility."
   },
   {
     "chunk_id": 5,
-    "number": "5",
-    "title": "gemini_generated_video_26ffa3a3 - Copy (2)",
-    "start": 8.76,
-    "end": 10.76,
-    "text": "Our Suman"
+    "number": "6",
+    "title": "06_html_forms_and_inputs",
+    "start": 0.0,
+    "end": 7.36,
+    "text": "HTML forms collect user input using input fields, labels, and submit buttons, sending structured"
   },
   {
     "chunk_id": 6,
     "number": "6",
-    "title": "gemini_generated_video_26ffa3a3 - Copy (3)",
-    "start": 0.0,
-    "end": 22.240000000000002,
-    "text": "that"
+    "title": "06_html_forms_and_inputs",
+    "start": 7.36,
+    "end": 8.8,
+    "text": "data to a back-end server."
   },
   {
     "chunk_id": 7,
     "number": "7",
-    "title": "gemini_generated_video_26ffa3a3 - Copy",
+    "title": "07_css_flexbox_layout",
     "start": 0.0,
-    "end": 27.18,
-    "text": "Bring the debt and leads to a future era and feel yournahme."
+    "end": 10.0,
+    "text": "CSS Flexbox aligns items along a single row or column, making centering, spacing, and wrapping effortless."
   },
   {
     "chunk_id": 8,
     "number": "8",
-    "title": "gemini_generated_video_26ffa3a3",
+    "title": "08_css_grid_and_responsive_design",
     "start": 0.0,
-    "end": 3.84,
-    "text": "No negative effect..."
+    "end": 7.0,
+    "text": "CSS Grid builds two-dimensional layouts with rows and columns, adapting cleanly across desktop and mobile screens."
   },
   {
     "chunk_id": 9,
-    "number": "8",
-    "title": "gemini_generated_video_26ffa3a3",
-    "start": 5.04,
-    "end": 9.22,
-    "text": "Miguel Starts"
+    "number": "9",
+    "title": "09_javascript_async_await",
+    "start": 0.0,
+    "end": 8.0,
+    "text": "Async and await Injivoscript Simplify working with promises, letting asynchronous fetch requests read like synchronous code."
   },
   {
     "chunk_id": 10,
-    "number": "17",
-    "title": "gemini_generated_video_c615ede6 - Copy (2)",
+    "number": "10",
+    "title": "10_rest_api_basics",
     "start": 0.0,
-    "end": 2.0,
-    "text": "AARGH!"
+    "end": 4.88,
+    "text": "A REST API communicates over HTTP using Get to Fetch resources,"
   },
   {
     "chunk_id": 11,
-    "number": "17",
-    "title": "gemini_generated_video_c615ede6 - Copy (2)",
-    "start": 6.0,
-    "end": 9.0,
-    "text": "Careful, keep her steady. Move into Bay 3 now."
+    "number": "10",
+    "title": "10_rest_api_basics",
+    "start": 4.88,
+    "end": 10.0,
+    "text": "post to create data, and JSO and payloads for responses."
   },
   {
     "chunk_id": 12,
-    "number": "18",
-    "title": "gemini_generated_video_c615ede6 - Copy (3)",
+    "number": "11",
+    "title": "11_sql_joins_explained",
     "start": 0.0,
-    "end": 2.0,
-    "text": "AARGH!"
+    "end": 7.0,
+    "text": "SQL joins combine rows from multiple database tables using matching keys, such as inner join and left join."
   },
   {
     "chunk_id": 13,
-    "number": "18",
-    "title": "gemini_generated_video_c615ede6 - Copy (3)",
-    "start": 6.0,
-    "end": 9.0,
-    "text": "Careful, keep her steady. Move into Bay 3 now."
+    "number": "12",
+    "title": "12_git_branching_workflow",
+    "start": 0.0,
+    "end": 5.92,
+    "text": "Git branches let developers isolate new features safely before committing changes and merging them back into main"
   },
   {
     "chunk_id": 14,
-    "number": "19",
-    "title": "gemini_generated_video_c615ede6 - Copy",
+    "number": "13",
+    "title": "13_docker_containers_overview",
     "start": 0.0,
-    "end": 2.0,
-    "text": "AARGH!"
+    "end": 7.0,
+    "text": "Docker packages an application and all its dependencies into a portable container so it runs consistently everywhere."
   },
   {
     "chunk_id": 15,
-    "number": "19",
-    "title": "gemini_generated_video_c615ede6 - Copy",
-    "start": 6.0,
-    "end": 9.0,
-    "text": "Careful, keep her steady. Move into Bay 3 now."
+    "number": "14",
+    "title": "14_machine_learning_supervised_vs_unsupervised",
+    "start": 0.0,
+    "end": 8.0,
+    "text": "supervised learning trains models on labeled examples, while unsupervised learning discovers hidden clusters in unlabeled data."
   },
   {
     "chunk_id": 16,
-    "number": "20",
-    "title": "gemini_generated_video_c615ede6",
+    "number": "15",
+    "title": "15_neural_networks_backpropagation",
     "start": 0.0,
-    "end": 2.0,
-    "text": "AARGH!"
+    "end": 7.0,
+    "text": "Neural networks adjust layer weights using back propagation and gradient descent to minimize prediction error over training."
   },
   {
     "chunk_id": 17,
-    "number": "20",
-    "title": "gemini_generated_video_c615ede6",
-    "start": 6.0,
-    "end": 9.0,
-    "text": "Careful, keep her steady. Move into Bay 3 now."
+    "number": "16",
+    "title": "16_transformers_and_attention",
+    "start": 0.0,
+    "end": 7.0,
+    "text": "The transformer architecture uses self-attention mechanisms to weigh relationships between all words in a sequence at once."
   },
   {
     "chunk_id": 18,
-    "number": "21",
-    "title": "gemini_generated_video_ffbacc53 - Copy (2)",
+    "number": "17",
+    "title": "17_embeddings_and_vector_space",
     "start": 0.0,
-    "end": 10.0,
-    "text": "Once upon a time, in a land far away, a little magic lived inside every story, waiting for someone to believe."
+    "end": 7.0,
+    "text": "Text embeddings convert sentences into dense numeric vectors so semantically similar ideas sit close together in vector space."
   },
   {
     "chunk_id": 19,
-    "number": "22",
-    "title": "gemini_generated_video_ffbacc53 - Copy (3)",
+    "number": "18",
+    "title": "18_cosine_similarity_in_search",
     "start": 0.0,
-    "end": 10.0,
-    "text": "Once upon a time, in a land far away, a little magic lived inside every story, waiting for someone to believe."
+    "end": 7.0,
+    "text": "Cosine similarity measures the angle between two embedding vectors, returning a score near one for closely matching text."
   },
   {
     "chunk_id": 20,
-    "number": "23",
-    "title": "gemini_generated_video_ffbacc53 - Copy",
+    "number": "19",
+    "title": "19_rag_architecture_explained",
     "start": 0.0,
-    "end": 10.0,
-    "text": "Once upon a time, in a land far away, a little magic lived inside every story, waiting for someone to believe."
+    "end": 7.0,
+    "text": "Retrieval Augmented Generation retrieves relevant context chunks first and passes them to a language model to prevent hallucinations."
   },
   {
     "chunk_id": 21,
+    "number": "20",
+    "title": "20_chunking_strategies_for_rag",
+    "start": 0.0,
+    "end": 7.0,
+    "text": "Splitting long transcripts into small timestamp chunks with metadata improves search precision and lets users jump to exact moments."
+  },
+  {
+    "chunk_id": 22,
+    "number": "21",
+    "title": "21_whisper_speech_to_text",
+    "start": 0.0,
+    "end": 10.0,
+    "text": "Open AI Whisper Transcribes Spoken Audio into Text Segments with Accurate Start and End Time Stamps across many languages."
+  },
+  {
+    "chunk_id": 23,
+    "number": "22",
+    "title": "22_ffmpeg_audio_extraction",
+    "start": 0.0,
+    "end": 8.0,
+    "text": "FBIG extracts clean MP3 audio streams from MP4 video files so speech recognition models run faster with smaller inputs."
+  },
+  {
+    "chunk_id": 24,
+    "number": "23",
+    "title": "23_cloud_deployment_serverless",
+    "start": 0.0,
+    "end": 8.0,
+    "text": "Serverless deployments run lightweight API handlers on demand and serve static HTML and assets globally from edge CDNs."
+  },
+  {
+    "chunk_id": 25,
     "number": "24",
+    "title": "24_prompt_engineering_grounding",
+    "start": 0.0,
+    "end": 7.0,
+    "text": "Grounding instructs the model to answer strictly from retrieved excerpts and admit when a topic is missing from the videos."
+  },
+  {
+    "chunk_id": 26,
+    "number": "25",
+    "title": "gemini_generated_video_053e814b",
+    "start": 0.0,
+    "end": 8.78,
+    "text": "Good luck."
+  },
+  {
+    "chunk_id": 27,
+    "number": "26",
+    "title": "gemini_generated_video_26ffa3a3",
+    "start": 0.0,
+    "end": 10.72,
+    "text": "**Musicadersữ Plays **"
+  },
+  {
+    "chunk_id": 28,
+    "number": "29",
+    "title": "gemini_generated_video_c615ede6",
+    "start": 0.0,
+    "end": 7.5600000000000005,
+    "text": "Careful, keep her steady."
+  },
+  {
+    "chunk_id": 29,
+    "number": "29",
+    "title": "gemini_generated_video_c615ede6",
+    "start": 7.5600000000000005,
+    "end": 8.56,
+    "text": "Move into bay three."
+  },
+  {
+    "chunk_id": 30,
+    "number": "29",
+    "title": "gemini_generated_video_c615ede6",
+    "start": 8.56,
+    "end": 9.56,
+    "text": "Now."
+  },
+  {
+    "chunk_id": 31,
+    "number": "30",
     "title": "gemini_generated_video_ffbacc53",
     "start": 0.0,
     "end": 10.0,
