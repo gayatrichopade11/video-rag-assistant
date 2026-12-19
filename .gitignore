@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+audios/
+video/
+unused/
+embeddings.joblib
+prompt.txt
+response.txt
+.vercel/

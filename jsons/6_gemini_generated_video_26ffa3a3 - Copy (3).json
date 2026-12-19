@@ -1,0 +1,26 @@
+{
+  "text": " Beware of the pain",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 2.18,
+      "text": " Beware of the pain",
+      "tokens": [
+        50364,
+        879,
+        3039,
+        295,
+        264,
+        1822,
+        50473
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -3.101625919342041,
+      "compression_ratio": 0.6923076923076923,
+      "no_speech_prob": 0.5282158255577087
+    }
+  ],
+  "language": "hi"
+}

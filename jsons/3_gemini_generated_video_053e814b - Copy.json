@@ -1,0 +1,42 @@
+{
+  "text": " Located on the Sonata",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 2.22,
+      "text": " Located on the",
+      "tokens": [
+        50364,
+        12859,
+        770,
+        322,
+        264,
+        50475
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -4.072910308837891,
+      "compression_ratio": 0.7241379310344828,
+      "no_speech_prob": 0.5342755913734436
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 2.44,
+      "end": 29.3,
+      "text": " Sonata",
+      "tokens": [
+        50486,
+        5185,
+        3274,
+        51829
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -4.072910308837891,
+      "compression_ratio": 0.7241379310344828,
+      "no_speech_prob": 0.5342755913734436
+    }
+  ],
+  "language": "hi"
+}
