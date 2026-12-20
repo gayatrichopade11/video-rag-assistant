@@ -4,11 +4,19 @@ import os
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from http.server import BaseHTTPRequestHandler
 
 CHUNKS_PATH = os.path.join(os.path.dirname(__file__), "chunks.json")
+GITHUB_VIDEO_BASE = "https://raw.githubusercontent.com/gayatrichopade11/video-rag-assistant/main/video"
+
+
+def build_video_url(title: str) -> str:
+    """Return a public raw GitHub MP4 URL for a chunk title."""
+    filename = urllib.parse.quote(f"{title}.mp4")
+    return f"{GITHUB_VIDEO_BASE}/{filename}"
 
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "did", "do", "does",
@@ -106,7 +114,7 @@ def retrieve_top_chunks(query: str, chunks: list[dict], top_k: int = 3) -> list[
                     "end": float(chunk["end"]),
                     "similarity": float(sim),
                     "text": str(chunk["text"]).strip(),
-                    "video_url": None,
+                    "video_url": build_video_url(str(chunk.get("title", ""))),
                 }
             )
 

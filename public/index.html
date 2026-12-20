@@ -3,453 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VideoRAG Studio — AI Video Search & Assistant</title>
-  <style>
-    :root {
-      --bg: #070b14;
-      --bg-elev: #0f172a;
-      --card: rgba(17, 24, 39, 0.85);
-      --card-solid: #111827;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(99, 102, 241, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --accent-2: #06b6d4;
-      --accent-hover: #4f46e5;
-      --green: #22c55e;
-      --amber: #f59e0b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(900px 420px at 15% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
-        radial-gradient(700px 360px at 85% 0%, rgba(6, 182, 212, 0.16), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-    }
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0.9rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-    .logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: white;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
-    }
-    .tabs {
-      display: flex;
-      gap: 0.35rem;
-      background: rgba(15, 23, 42, 0.85);
-      padding: 0.25rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 0.45rem 0.95rem;
-      border-radius: 9px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-      color: white;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--amber);
-      box-shadow: 0 0 8px var(--amber);
-    }
-    .dot.ready {
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-    }
-    .hero {
-      text-align: center;
-      margin-bottom: 1.75rem;
-    }
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 75%, #67e8f9 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      color: var(--muted);
-      margin: 0.55rem auto 0;
-      max-width: 640px;
-      font-size: 1rem;
-    }
-    .search-card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.35rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-    }
-    form { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .input-wrap {
-      position: relative;
-      flex: 1 1 320px;
-      display: flex;
-      align-items: center;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 0.95rem 1.15rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(7, 11, 20, 0.88);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    input[type="text"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-    }
-    button.primary {
-      padding: 0.95rem 1.6rem;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-      color: white;
-      font-weight: 600;
-      font-size: 0.96rem;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-    button.primary:hover { opacity: 0.94; transform: translateY(-1px); }
-    button.primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
-    button.secondary {
-      padding: 0.5rem 0.95rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.7);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.secondary:hover { border-color: var(--accent); }
-    .chips-label {
-      margin-top: 1rem;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .chips {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-top: 0.5rem;
-    }
-    .chip {
-      background: rgba(30, 41, 59, 0.7);
-      color: #cbd5e1;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.38rem 0.85rem;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .chip:hover {
-      border-color: var(--accent-2);
-      color: white;
-      background: rgba(99, 102, 241, 0.2);
-    }
-    .section { margin-top: 1.5rem; display: none; }
-    .section.visible { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .answer-box {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(6, 182, 212, 0.09));
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 1.35rem;
-      line-height: 1.65;
-      font-size: 1.06rem;
-    }
-    .answer-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.5rem;
-    }
-    .label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .latency-pill {
-      font-size: 0.76rem;
-      color: #67e8f9;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-    }
-    .matches { display: grid; gap: 1rem; margin-top: 0.75rem; }
-    .match-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.15rem 1.25rem;
-    }
-    .match-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
-    .match-title { font-weight: 700; font-size: 1rem; color: #f1f5f9; }
-    .match-meta { color: #a5b4fc; font-size: 0.84rem; font-weight: 600; }
-    .sim-bar {
-      height: 5px;
-      width: 100%;
-      background: rgba(148, 163, 184, 0.14);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 0.45rem 0 0.75rem;
-    }
-    .sim-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--green));
-      border-radius: 999px;
-    }
-    .match-text { color: #e2e8f0; margin: 0; line-height: 1.55; }
-    video {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 12px;
-      background: black;
-      margin-top: 0.85rem;
-      border: 1px solid var(--border);
-    }
-    .status-msg { color: #a5b4fc; margin-top: 0.9rem; font-size: 0.92rem; }
-    .view { display: none; }
-    .view.active { display: block; }
-    .library-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
-    }
-    .library-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1rem;
-    }
-    .video-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-      transition: border-color 0.15s ease;
-    }
-    .video-card:hover { border-color: var(--border-strong); }
-    .video-num {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #67e8f9;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.28);
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
-    }
-    .video-card h3 { margin: 0.5rem 0 0.35rem; font-size: 1rem; }
-    .video-transcript {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.5;
-    }
-    .video-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .pipeline-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .pipe-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.15rem;
-    }
-    .pipe-step {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #a5b4fc;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .pipe-card h3 { margin: 0.4rem 0; font-size: 1.02rem; }
-    .pipe-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem 1.2rem;
-    }
-    .stat-val { font-size: 1.6rem; font-weight: 800; color: white; }
-    .stat-lbl { font-size: 0.82rem; color: var(--muted); }
-  </style>
+  <title>VideoRAG Studio — Semantic Video Search &amp; Player</title>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <nav class="nav">
-    <div class="nav-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <div class="logo">VR</div>
-        <span>VideoRAG Studio</span>
+        <div class="logo-mark">VR</div>
+        <div>
+          <div class="brand-title">VideoRAG Studio</div>
+          <div class="brand-sub">AI Semantic Video Search &amp; Theater</div>
+        </div>
       </div>
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="ask">Ask AI</button>
-        <button class="tab-btn" data-tab="library">30-Video Library</button>
-        <button class="tab-btn" data-tab="pipeline">RAG Pipeline</button>
-      </div>
-      <div class="badge">
-        <span id="statusDot" class="dot"></span>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button class="tab-btn active" type="button" data-tab="ask">Ask AI</button>
+        <button class="tab-btn" type="button" data-tab="library">30-Video Library</button>
+        <button class="tab-btn" type="button" data-tab="pipeline">RAG Pipeline</button>
+      </nav>
+
+      <div class="status-pill">
+        <span id="statusDot" class="status-dot"></span>
         <span id="statusText">Connecting...</span>
       </div>
     </div>
-  </nav>
+  </header>
 
   <main class="container">
-    <!-- VIEW 1: ASK AI -->
+    <!-- VIEW 1: ASK AI + VIDEO THEATER -->
     <section id="view-ask" class="view active">
       <div class="hero">
-        <h1>Ask Anything Across Your 30 Videos</h1>
-        <p>Semantic retrieval searches timestamped Whisper transcripts and returns grounded answers with exact video citations.</p>
+        <div class="hero-eyebrow">30 Indexed 10s Clips • Timestamp Video Seeking</div>
+        <h1>Search Inside Your Videos &amp; Watch Exact Moments</h1>
+        <p>Ask any question in natural language. VideoRAG finds the best timestamped segment, streams the matching video clip directly in the theater, and cites the exact transcript.</p>
       </div>
 
-      <div class="search-card">
-        <form id="askForm">
+      <div class="glass-card">
+        <form id="askForm" class="search-form">
           <div class="input-wrap">
-            <input id="queryInput" type="text" placeholder="Ask about Python, HTML/CSS, Docker, RAG, Transformers, or Bay 3..." required />
+            <input
+              id="queryInput"
+              type="text"
+              placeholder="Ask about Python, HTML/CSS, Docker, RAG, Transformers, Whisper, or Bay 3..."
+              required
+            />
+            <span class="shortcut-hint">Press <kbd>/</kbd></span>
           </div>
-          <button id="askBtn" class="primary" type="submit">Search &amp; Answer</button>
+          <button id="askBtn" class="btn-primary" type="submit">Search &amp; Watch</button>
         </form>
 
-        <div class="chips-label">Try Sample Questions</div>
-        <div class="chips">
-          <button class="chip" type="button" data-q="How do Python list comprehensions work?">Python List Comprehensions</button>
-          <button class="chip" type="button" data-q="What is RAG architecture?">RAG Architecture</button>
-          <button class="chip" type="button" data-q="How does cosine similarity work in search?">Cosine Similarity</button>
-          <button class="chip" type="button" data-q="What are Docker containers?">Docker Containers</button>
-          <button class="chip" type="button" data-q="Where is Bay 3 mentioned?">Where is Bay 3 mentioned?</button>
-          <button class="chip" type="button" data-q="Which video talks about magic living inside every story?">Magic Story Video</button>
-          <button class="chip" type="button" data-q="What is the capital of Mars?">Out-of-topic test</button>
+        <div class="chips-row">
+          <span class="chips-label">Try Sample Questions</span>
+          <div class="chips">
+            <button class="chip sample-chip" type="button" data-q="How do Python list comprehensions work?">Python List Comprehensions</button>
+            <button class="chip sample-chip" type="button" data-q="What is RAG architecture?">RAG Architecture</button>
+            <button class="chip sample-chip" type="button" data-q="How does cosine similarity work in search?">Cosine Similarity</button>
+            <button class="chip sample-chip" type="button" data-q="What are Docker containers?">Docker Containers</button>
+            <button class="chip sample-chip" type="button" data-q="Where is Bay 3 mentioned?">Where is Bay 3 mentioned?</button>
+            <button class="chip sample-chip" type="button" data-q="Which video talks about magic living inside every story?">Magic Story Video</button>
+            <button class="chip sample-chip" type="button" data-q="What is the capital of Mars?">Out-of-topic test</button>
+          </div>
         </div>
-        <div id="loadingMsg" class="status-msg" style="display:none;">Searching indexed video chunks and generating grounded answer...</div>
+
+        <div id="recentRow" class="chips-row" style="display:none;">
+          <span class="chips-label">Recent Searches</span>
+          <div id="recentChips" class="chips"></div>
+        </div>
+
+        <div id="loadingBanner" class="loading-banner">
+          <span class="spinner"></span>
+          <span>Searching indexed video chunks and loading matching clip...</span>
+        </div>
       </div>
 
-      <div id="answerSection" class="section">
-        <div class="answer-meta">
-          <span class="label">Grounded AI Answer</span>
-          <span id="latencyPill" class="latency-pill"></span>
-        </div>
-        <div id="answerBox" class="answer-box"></div>
-      </div>
+      <!-- SPLIT WORKSPACE: VIDEO THEATER + GROUNDED ANSWER -->
+      <div id="resultsWorkspace" class="results-workspace">
+        <div class="theater-card">
+          <div class="theater-header">
+            <span id="theaterTitle" class="theater-title">Matched Video Player</span>
+            <span id="theaterBadge" class="time-badge">0.0s – 10.0s</span>
+          </div>
 
-      <div id="matchesSection" class="section">
-        <div class="label">Matched Video Chunks</div>
-        <div id="matchesList" class="matches"></div>
+          <div class="video-stage">
+            <video id="featuredVideo" controls preload="metadata" playsinline></video>
+            <div id="featuredFallback" class="video-fallback">
+              <strong style="color:#fff;margin-bottom:0.35rem;">Video Preview Unavailable</strong>
+              <span id="featuredFallbackText">Run <code>python app.py</code> locally to stream full MP4 files from <code>video/</code>.</span>
+            </div>
+          </div>
+
+          <div id="timelineTrack" class="timeline-track" title="Click anywhere on the 10-second timeline to seek">
+            <div id="timelineWindow" class="timeline-window" style="left:0%;width:70%;"></div>
+            <div id="timelinePlayhead" class="timeline-playhead"></div>
+          </div>
+
+          <div class="theater-controls">
+            <div class="control-group">
+              <button id="jumpMatchBtn" class="btn-secondary" type="button">Jump to Match</button>
+              <button id="replayBtn" class="btn-secondary" type="button">Replay</button>
+              <button id="loopBtn" class="btn-secondary" type="button">Loop Segment</button>
+            </div>
+            <div class="control-group">
+              <select id="speedSelect" class="speed-select" aria-label="Playback Speed">
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+              </select>
+              <button id="copyCitationBtn" class="btn-secondary" type="button">Copy Citation</button>
+            </div>
+          </div>
+
+          <div id="theaterCaption" class="theater-caption"></div>
+        </div>
+
+        <div class="answer-column">
+          <div class="answer-box">
+            <div class="answer-head">
+              <span class="section-label">Grounded AI Answer</span>
+              <span id="latencyPill" class="latency-pill">Ready</span>
+            </div>
+            <div id="answerBoxText" class="answer-text"></div>
+          </div>
+
+          <div class="section-label">Matched Video Segments (Click to Play)</div>
+          <div id="matchesList" class="matches-stack"></div>
+        </div>
       </div>
     </section>
 
-    <!-- VIEW 2: VIDEO LIBRARY -->
+    <!-- VIEW 2: 30-VIDEO LIBRARY -->
     <section id="view-library" class="view">
-      <div class="library-toolbar">
+      <div class="library-header">
         <div>
-          <h2 style="margin:0;">Indexed Video Library</h2>
-          <p style="margin:0.25rem 0 0;color:var(--muted);font-size:0.92rem;">Browse all unique 10-second clips and their Whisper transcripts.</p>
+          <h2 style="margin:0;">30-Video Studio Library</h2>
+          <p style="margin:0.25rem 0 0;color:var(--muted);font-size:0.92rem;">Hover any clip for a live preview, or click Watch Video to open the timestamped theater player.</p>
         </div>
-        <input id="libraryFilter" type="text" placeholder="Filter videos by topic or keyword..." style="max-width:300px;" />
+        <div class="library-controls">
+          <input id="libraryFilter" type="text" placeholder="Filter by title or transcript..." />
+          <select id="librarySort" aria-label="Sort Videos">
+            <option value="number">Sort: Video #1 to #30</option>
+            <option value="title">Sort: Title A to Z</option>
+            <option value="spoken">Sort: Spoken First</option>
+          </select>
+        </div>
       </div>
+
+      <div id="categoryBar" class="category-bar"></div>
       <div id="libraryGrid" class="library-grid"></div>
     </section>
 
@@ -457,296 +158,87 @@
     <section id="view-pipeline" class="view">
       <div class="stats-row">
         <div class="stat-box">
-          <div id="statVideos" class="stat-val">--</div>
+          <div id="statVideos" class="stat-val">30</div>
           <div class="stat-lbl">Indexed Videos (10s each)</div>
         </div>
         <div class="stat-box">
-          <div id="statChunks" class="stat-val">--</div>
+          <div id="statChunks" class="stat-val">32</div>
           <div class="stat-lbl">Transcript Chunks</div>
         </div>
         <div class="stat-box">
           <div id="statMode" class="stat-val">--</div>
-          <div class="stat-lbl">Backend Mode</div>
+          <div class="stat-lbl">Retrieval Backend</div>
+        </div>
+        <div class="stat-box">
+          <div id="statLastLatency" class="stat-val">--</div>
+          <div class="stat-lbl">Last Query Latency</div>
         </div>
       </div>
 
-      <div id="localProcessBox" class="search-card" style="display:none;margin-bottom:1.25rem;">
+      <div id="localProcessBox" class="glass-card" style="display:none;margin-bottom:1.25rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
           <div>
-            <h3 style="margin:0 0 0.25rem;">Backend Video Processing</h3>
-            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Added new videos to <code>video/</code>? Trigger the full FFmpeg → Whisper → Embeddings pipeline from here.</p>
+            <h3 style="margin:0 0 0.25rem;">Backend Video Re-Indexing</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Added or edited videos in <code>video/</code>? Trigger <code>process_videos.py</code> &rarr; <code>create_chunks.py</code> &rarr; <code>read_chunks.py</code> directly.</p>
           </div>
-          <button id="reindexBtn" class="primary" type="button">Run Backend Pipeline</button>
+          <button id="reindexBtn" class="btn-primary" type="button">Run Backend Pipeline</button>
         </div>
-        <div id="reindexStatus" class="status-msg" style="display:none;"></div>
+        <div id="reindexStatus" style="margin-top:0.75rem;color:#a5b4fc;display:none;"></div>
       </div>
 
       <div class="pipeline-grid">
-        <div class="pipe-card">
-          <div class="pipe-step">Step 1 • process_videos.py</div>
+        <div class="pipe-card active" data-step="1">
+          <div class="pipe-step">Step 1 &bull; process_videos.py</div>
           <h3>FFmpeg Audio Extraction</h3>
-          <p>Strips video frames from <code>video/*.mp4</code> and extracts lightweight MP3 audio streams into <code>audios/</code>.</p>
+          <p>Extracts clean MP3 audio streams from all 30 MP4 clips into <code>audios/</code>.</p>
         </div>
-        <div class="pipe-card">
-          <div class="pipe-step">Step 2 • create_chunks.py</div>
+        <div class="pipe-card" data-step="2">
+          <div class="pipe-step">Step 2 &bull; create_chunks.py</div>
           <h3>Whisper Speech-to-Text</h3>
-          <p>Transcribes spoken audio into timestamped segments with video number and title metadata in <code>jsons/</code>.</p>
+          <p>Generates timestamped dialogue segments and metadata in <code>jsons/</code>.</p>
         </div>
-        <div class="pipe-card">
-          <div class="pipe-step">Step 3 • read_chunks.py</div>
+        <div class="pipe-card" data-step="3">
+          <div class="pipe-step">Step 3 &bull; read_chunks.py</div>
           <h3>Vector Embeddings</h3>
-          <p>Encodes chunks with <code>BAAI/bge-small-en-v1.5</code> into normalized vectors stored in <code>embeddings.joblib</code> &amp; <code>chunks.json</code>.</p>
+          <p>Encodes title + text with <code>BAAI/bge-small-en-v1.5</code> into <code>embeddings.joblib</code>.</p>
         </div>
-        <div class="pipe-card">
-          <div class="pipe-step">Step 4 • process_incoming.py &amp; api/</div>
-          <h3>Retrieval &amp; Grounded Answer</h3>
-          <p>Ranks chunks by cosine similarity, enforces out-of-topic thresholds, and cites exact video timestamps.</p>
+        <div class="pipe-card" data-step="4">
+          <div class="pipe-step">Step 4 &bull; app.py &amp; api/</div>
+          <h3>Grounded Video Search</h3>
+          <p>Ranks cosine similarity, filters out-of-topic queries, and jumps video playback to exact timestamps.</p>
         </div>
+      </div>
+
+      <div id="pipeDetailBox" class="glass-card pipe-detail">
+        <h3 style="margin:0 0 0.35rem;">Step 1 — FFmpeg Audio Extraction (process_videos.py)</h3>
+        <p style="margin:0;color:var(--muted);">Scans video/*.mp4 sorted alphabetically and invokes FFmpeg to strip video frames into compact MP3 audio streams inside audios/ so transcription stays lightweight.</p>
       </div>
     </section>
   </main>
 
-  <script>
-    const statusDot = document.getElementById("statusDot");
-    const statusText = document.getElementById("statusText");
-    const askForm = document.getElementById("askForm");
-    const queryInput = document.getElementById("queryInput");
-    const askBtn = document.getElementById("askBtn");
-    const loadingMsg = document.getElementById("loadingMsg");
-    const answerSection = document.getElementById("answerSection");
-    const answerBox = document.getElementById("answerBox");
-    const latencyPill = document.getElementById("latencyPill");
-    const matchesSection = document.getElementById("matchesSection");
-    const matchesList = document.getElementById("matchesList");
-    const libraryGrid = document.getElementById("libraryGrid");
-    const libraryFilter = document.getElementById("libraryFilter");
-    const localProcessBox = document.getElementById("localProcessBox");
-    const reindexBtn = document.getElementById("reindexBtn");
-    const reindexStatus = document.getElementById("reindexStatus");
+  <!-- MODAL VIDEO THEATER -->
+  <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modalTitle">Video Player</h2>
+        <div style="display:flex;gap:0.5rem;">
+          <button id="modalAskBtn" class="btn-secondary" type="button">Ask AI About This</button>
+          <button id="closeModalBtn" class="btn-secondary" type="button">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="video-stage">
+        <video id="modalVideo" controls preload="metadata" playsinline></video>
+        <div id="modalFallback" class="video-fallback">
+          <strong style="color:#fff;margin-bottom:0.35rem;">Video Stream Unavailable</strong>
+          <span>Ensure the server is running locally or the remote MP4 stream is online.</span>
+        </div>
+      </div>
+      <div class="section-label" style="margin-top:1rem;">Timestamped Transcript (Click to Seek)</div>
+      <div id="modalSegments" class="modal-segments"></div>
+    </div>
+  </div>
 
-    let allVideos = [];
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`view-${btn.dataset.tab}`).classList.add("active");
-      });
-    });
-
-    async function checkHealth() {
-      try {
-        const res = await fetch("/api/health");
-        const data = await res.json();
-        document.getElementById("statVideos").textContent = data.videos ?? "--";
-        document.getElementById("statChunks").textContent = data.chunks ?? "--";
-        document.getElementById("statMode").textContent = data.mode === "local" ? "Local AI" : "Cloud API";
-        if (data.mode === "local") {
-          localProcessBox.style.display = "block";
-        }
-        if (data.ready) {
-          statusDot.classList.add("ready");
-          statusText.textContent = `Ready • ${data.videos || 30} Videos • ${data.chunks} Chunks`;
-          return;
-        }
-        statusText.textContent = `Warming up (${data.chunks} chunks)...`;
-      } catch (e) {
-        statusText.textContent = "Server unavailable";
-        return;
-      }
-      setTimeout(checkHealth, 1500);
-    }
-
-    async function loadVideos() {
-      try {
-        const res = await fetch("/api/videos");
-        const data = await res.json();
-        allVideos = data.videos || [];
-        renderLibrary(allVideos);
-      } catch (e) {}
-    }
-
-    function renderLibrary(videos) {
-      libraryGrid.innerHTML = "";
-      for (const v of videos) {
-        const card = document.createElement("div");
-        card.className = "video-card";
-
-        const top = document.createElement("div");
-        const badge = document.createElement("span");
-        badge.className = "video-num";
-        badge.textContent = `Video #${v.number} • ${v.duration}s`;
-
-        const h3 = document.createElement("h3");
-        h3.textContent = v.display_title;
-
-        const p = document.createElement("p");
-        p.className = "video-transcript";
-        p.textContent = v.transcript || "(No spoken dialogue detected)";
-
-        top.appendChild(badge);
-        top.appendChild(h3);
-        top.appendChild(p);
-
-        const actions = document.createElement("div");
-        actions.className = "video-actions";
-
-        const askThisBtn = document.createElement("button");
-        askThisBtn.className = "secondary";
-        askThisBtn.type = "button";
-        askThisBtn.textContent = "Ask AI about this";
-        askThisBtn.addEventListener("click", () => {
-          document.querySelector('[data-tab="ask"]').click();
-          queryInput.value = `Explain ${v.display_title}`;
-          askForm.requestSubmit();
-        });
-        actions.appendChild(askThisBtn);
-
-        if (v.video_url) {
-          const playBtn = document.createElement("button");
-          playBtn.className = "secondary";
-          playBtn.type = "button";
-          playBtn.textContent = "Play 10s Video";
-          playBtn.addEventListener("click", () => {
-            if (card.querySelector("video")) return;
-            const vid = document.createElement("video");
-            vid.controls = true;
-            vid.src = v.video_url;
-            card.appendChild(vid);
-            vid.play();
-          });
-          actions.appendChild(playBtn);
-        }
-
-        card.appendChild(top);
-        card.appendChild(actions);
-        libraryGrid.appendChild(card);
-      }
-    }
-
-    libraryFilter.addEventListener("input", () => {
-      const q = libraryFilter.value.trim().toLowerCase();
-      if (!q) {
-        renderLibrary(allVideos);
-        return;
-      }
-      renderLibrary(
-        allVideos.filter(
-          (v) =>
-            v.display_title.toLowerCase().includes(q) ||
-            v.title.toLowerCase().includes(q) ||
-            (v.transcript || "").toLowerCase().includes(q)
-        )
-      );
-    });
-
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        queryInput.value = chip.dataset.q;
-        askForm.requestSubmit();
-      });
-    });
-
-    askForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const query = queryInput.value.trim();
-      if (!query) return;
-
-      askBtn.disabled = true;
-      loadingMsg.style.display = "block";
-      answerSection.classList.remove("visible");
-      matchesSection.classList.remove("visible");
-
-      try {
-        const res = await fetch("/api/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query }),
-        });
-        const data = await res.json();
-
-        answerBox.textContent = data.answer || "No answer returned.";
-        latencyPill.textContent = data.latency_ms ? `${data.latency_ms} ms` : "Done";
-        answerSection.classList.add("visible");
-
-        matchesList.innerHTML = "";
-        if (data.matches && data.matches.length > 0) {
-          for (const m of data.matches) {
-            const pct = Math.min(100, Math.max(5, Math.round(m.similarity * 100)));
-            const card = document.createElement("div");
-            card.className = "match-card";
-
-            const head = document.createElement("div");
-            head.className = "match-head";
-
-            const titleEl = document.createElement("span");
-            titleEl.className = "match-title";
-            titleEl.textContent = `Video #${m.number} — ${m.title}`;
-
-            const metaEl = document.createElement("span");
-            metaEl.className = "match-meta";
-            metaEl.textContent = `${m.start}s – ${m.end}s • ${(m.similarity * 100).toFixed(1)}% match`;
-
-            const bar = document.createElement("div");
-            bar.className = "sim-bar";
-            const fill = document.createElement("div");
-            fill.className = "sim-fill";
-            fill.style.width = `${pct}%`;
-            bar.appendChild(fill);
-
-            const textEl = document.createElement("p");
-            textEl.className = "match-text";
-            textEl.textContent = `"${m.text}"`;
-
-            head.appendChild(titleEl);
-            head.appendChild(metaEl);
-            card.appendChild(head);
-            card.appendChild(bar);
-            card.appendChild(textEl);
-
-            if (m.video_url) {
-              const vid = document.createElement("video");
-              vid.controls = true;
-              vid.preload = "metadata";
-              vid.src = `${m.video_url}#t=${m.start},${m.end}`;
-              card.appendChild(vid);
-            }
-
-            matchesList.appendChild(card);
-          }
-          matchesSection.classList.add("visible");
-        }
-      } catch (err) {
-        answerBox.textContent = "Error querying the RAG API: " + err.message;
-        answerSection.classList.add("visible");
-      } finally {
-        askBtn.disabled = false;
-        loadingMsg.style.display = "none";
-      }
-    });
-
-    if (reindexBtn) {
-      reindexBtn.addEventListener("click", async () => {
-        reindexBtn.disabled = true;
-        reindexStatus.style.display = "block";
-        reindexStatus.textContent = "Running backend pipeline (process_videos -> create_chunks -> read_chunks)...";
-        try {
-          const res = await fetch("/api/process", { method: "POST" });
-          const data = await res.json();
-          reindexStatus.textContent = data.message || "Pipeline finished!";
-          await checkHealth();
-          await loadVideos();
-        } catch (err) {
-          reindexStatus.textContent = "Pipeline error: " + err.message;
-        } finally {
-          reindexBtn.disabled = false;
-        }
-      });
-    }
-
-    checkHealth();
-    loadVideos();
-  </script>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
 </body>
 </html>

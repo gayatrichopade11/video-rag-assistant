@@ -19,7 +19,8 @@ from read_chunks import get_model
 HOST = "127.0.0.1"
 PORT = 8000
 VIDEO_DIR = os.path.abspath("video")
-PUBLIC_HTML = os.path.abspath(os.path.join("public", "index.html"))
+PUBLIC_DIR = os.path.abspath("public")
+PUBLIC_HTML = os.path.join(PUBLIC_DIR, "index.html")
 CHUNKS_JSON = os.path.abspath(os.path.join("api", "chunks.json"))
 
 _df = joblib.load(EMBEDDINGS_FILE)
@@ -45,6 +46,20 @@ def find_video_file(title: str) -> str | None:
     return None
 
 
+def classify_video(title: str) -> str:
+    """Assign a UI filter category from the video filename stem."""
+    low = title.lower()
+    if low.startswith("gemini_"):
+        return "Gemini Clips"
+    if "python" in low:
+        return "Python"
+    if any(k in low for k in ("html", "css", "javascript", "rest_api", "sql", "git", "docker", "cloud")):
+        return "Web & APIs"
+    if any(k in low for k in ("rag", "chunk", "whisper", "ffmpeg", "prompt")):
+        return "RAG & Tools"
+    return "AI & ML"
+
+
 def build_local_video_catalog() -> list[dict]:
     """Build full catalog of all videos in VIDEO_DIR combined with indexed transcripts."""
     by_title = {}
@@ -55,10 +70,14 @@ def build_local_video_catalog() -> list[dict]:
             {
                 "number": int(row["number"]) if str(row["number"]).isdigit() else 999,
                 "title": title,
+                "chunks": [],
                 "transcript": [],
             },
         )
-        entry["transcript"].append(str(row["text"]).strip())
+        text = str(row["text"]).strip()
+        if text:
+            entry["chunks"].append({"start": float(row["start"]), "end": float(row["end"]), "text": text})
+            entry["transcript"].append(text)
 
     video_files = sorted(
         f for f in os.listdir(VIDEO_DIR) if f.lower().endswith((".mp4", ".mkv", ".mov", ".avi", ".webm"))
@@ -66,14 +85,16 @@ def build_local_video_catalog() -> list[dict]:
     catalog = []
     for idx, fname in enumerate(video_files, start=1):
         stem = os.path.splitext(fname)[0]
-        info = by_title.get(stem, {"number": idx, "title": stem, "transcript": []})
+        info = by_title.get(stem, {"number": idx, "title": stem, "chunks": [], "transcript": []})
         display = stem.lstrip("0123456789_").replace("_", " ").title() or stem
         catalog.append(
             {
                 "number": info["number"],
                 "title": stem,
                 "display_title": display,
+                "category": classify_video(stem),
                 "duration": 10.0,
+                "chunks": info["chunks"],
                 "transcript": " ".join(info["transcript"]),
                 "video_url": f"/video/{urllib.parse.quote(fname)}",
             }
@@ -103,6 +124,24 @@ class RagHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+
+        rel_public = urllib.parse.unquote(parsed.path.lstrip("/"))
+        if rel_public and not rel_public.startswith("api/") and not rel_public.startswith("video/"):
+            candidate = os.path.abspath(os.path.join(PUBLIC_DIR, rel_public))
+            if os.path.commonpath([PUBLIC_DIR, candidate]) == PUBLIC_DIR and os.path.isfile(candidate):
+                mime = mimetypes.guess_type(candidate)[0] or "application/octet-stream"
+                if candidate.endswith(".css"):
+                    mime = "text/css; charset=utf-8"
+                elif candidate.endswith(".js"):
+                    mime = "application/javascript; charset=utf-8"
+                with open(candidate, "rb") as f:
+                    body = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", mime)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
 
         if parsed.path == "/api/health":
             video_count = len(

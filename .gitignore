@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 .vscode/
 audios/
-video/
 unused/
 embeddings.joblib
 prompt.txt
